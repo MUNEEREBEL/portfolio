@@ -159,7 +159,7 @@ export function ProjectsGrid({ projects, isDark }: ProjectsGridProps) {
                     <div className="flex items-center justify-between">
                       <Layers className="h-5 w-5 text-[#fd551d]" />
                       <span className="font-mono text-[10px] tracking-widest uppercase opacity-60">
-                        MERN Stack
+                        Hardware &amp; IoT
                       </span>
                     </div>
 
@@ -184,7 +184,7 @@ export function ProjectsGrid({ projects, isDark }: ProjectsGridProps) {
                       </a>
                     ) : (
                       <span className={`font-mono text-xs ${mutedText}`}>
-                        Full-Stack Web Application
+                        Embedded &amp; IoT Prototype
                       </span>
                     )}
                   </div>

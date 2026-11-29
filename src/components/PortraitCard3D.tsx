@@ -8,7 +8,7 @@ interface PortraitCard3DProps {
   label?: string;
 }
 
-export function PortraitCard3D({ label = 'Abdul Samad' }: PortraitCard3DProps) {
+export function PortraitCard3D({ label = 'Khadar Khan' }: PortraitCard3DProps) {
   const [tilt, setTilt] = useState({ rx: 0, ry: 0, active: false });
   const [tappedColor, setTappedColor] = useState(false);
 
@@ -70,8 +70,8 @@ export function PortraitCard3D({ label = 'Abdul Samad' }: PortraitCard3DProps) {
         className="uiverse-card group m-0 cursor-pointer select-none"
       >
         <img
-          src="./images/samad.jpeg"
-          alt="Abdul Samad Shaik"
+          src="./images/khadar.jpeg"
+          alt="Khadar Khan Pathan"
           className={`h-full w-full object-cover object-top transition-all duration-500 ${
             showColor ? 'grayscale-0' : 'grayscale'
           }`}

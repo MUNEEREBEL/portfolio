@@ -226,7 +226,7 @@ export default function App() {
                   Background
                 </span>
                 <h2 className="mt-2 text-[clamp(1.75rem,3.6vw,2.75rem)] leading-[1.1] font-bold tracking-[-0.03em]">
-                  Certifications &amp; Education
+                  Achievements &amp; Education
                 </h2>
               </div>
 
@@ -442,10 +442,10 @@ export default function App() {
                       <div>
                         <div className="h-1.5 w-12 rounded-full bg-[#fd551d]" />
                         <div className="mt-2 text-[10px] font-bold tracking-tight">
-                          ABDUL SAMAD SHAIK
+                          KHADAR KHAN PATHAN
                         </div>
                         <div className="mt-0.5 text-[7px] opacity-60">
-                          Full Stack Developer
+                          Embedded Hardware Engineer
                         </div>
                       </div>
 
