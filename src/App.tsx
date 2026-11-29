@@ -1,21 +1,18 @@
 import { useEffect, useState } from 'react';
 import {
-  Award,
   Check,
   ChevronDown,
   Copy,
   Download,
-  ExternalLink,
   Eye,
-  Github,
   Linkedin,
   Phone,
 } from 'lucide-react';
 import {
   ABOUT_CLOSING,
   ABOUT_PARAGRAPHS,
+  BACKGROUND_ITEMS,
   CORE_STACK,
-  EXPERIENCES,
   INTERVIEW_QAS,
   PROFILE,
   PROJECTS,
@@ -50,7 +47,7 @@ function GmailLogo() {
 export default function App() {
   const [isDark, setIsDark] = useState(false);
   const [resumeOpen, setResumeOpen] = useState(false);
-  const [openExpId, setOpenExpId] = useState<string>(EXPERIENCES[0].id);
+  const [openBgId, setOpenBgId] = useState<string>(BACKGROUND_ITEMS[0].id);
   const [openQaId, setOpenQaId] = useState<string>(INTERVIEW_QAS[0].id);
   const [copiedField, setCopiedField] = useState<'email' | 'phone' | null>(null);
 
@@ -131,15 +128,6 @@ export default function App() {
 
             <div className="mt-8 flex flex-wrap items-center gap-3">
               <a
-                href={PROFILE.githubUrl}
-                target="_blank"
-                rel="noreferrer"
-                className={`inline-flex items-center gap-2 rounded-full border px-4 py-2 text-xs font-medium transition-colors hover:border-[#fd551d] hover:text-[#fd551d] ${borderLine}`}
-              >
-                <Github className="h-4 w-4" />
-                <span>GitHub</span>
-              </a>
-              <a
                 href={PROFILE.linkedinUrl}
                 target="_blank"
                 rel="noreferrer"
@@ -149,13 +137,20 @@ export default function App() {
                 <span>LinkedIn</span>
               </a>
               <a
-                href={PROFILE.courseraUrl}
-                target="_blank"
-                rel="noreferrer"
+                href={`mailto:${PROFILE.email}`}
                 className={`inline-flex items-center gap-2 rounded-full border px-4 py-2 text-xs font-medium transition-colors hover:border-[#fd551d] hover:text-[#fd551d] ${borderLine}`}
               >
-                <Award className="h-4 w-4" />
-                <span>Coursera</span>
+                <GmailLogo />
+                <span>Email</span>
+              </a>
+              <a
+                href={PROFILE.whatsappUrl}
+                target="_blank"
+                rel="noreferrer"
+                className={`inline-flex items-center gap-2 rounded-full border px-4 py-2 text-xs font-medium transition-colors hover:border-[#25D366] hover:text-[#25D366] ${borderLine}`}
+              >
+                <WhatsAppLogo />
+                <span>WhatsApp</span>
               </a>
             </div>
           </div>
@@ -163,7 +158,7 @@ export default function App() {
           <div className="order-1 flex justify-center lg:order-2 lg:col-span-5 lg:justify-end">
             <div className="relative">
               <div className="pointer-events-none absolute -inset-4 rounded-3xl bg-gradient-to-tr from-[#fd551d]/15 via-transparent to-transparent blur-2xl" />
-              <PortraitCard3D label="Muneer Shaik" />
+              <PortraitCard3D label={PROFILE.name} />
             </div>
           </div>
         </section>
@@ -208,7 +203,7 @@ export default function App() {
           </section>
         </RevealOnScroll>
 
-        {/* PROJECTS — Transitions page to Dark Black Glass when scrolled here */}
+        {/* PROJECTS */}
         <section id="projects" className={`scroll-mt-16 border-t pt-14 ${borderLine}`}>
           <div className="mb-10">
             <span className="font-mono text-xs tracking-[0.2em] text-[#fd551d] uppercase">
@@ -222,41 +217,41 @@ export default function App() {
           <ProjectsGrid projects={PROJECTS} isDark={isDark} />
         </section>
 
-        {/* EXPERIENCE */}
+        {/* CERTIFICATIONS & EDUCATION */}
         <RevealOnScroll>
-          <section id="experience" className={`scroll-mt-16 border-t pt-14 ${borderLine}`}>
+          <section id="background" className={`scroll-mt-16 border-t pt-14 ${borderLine}`}>
             <div className="grid gap-10 lg:grid-cols-12">
               <div className="lg:col-span-4">
                 <span className="font-mono text-xs tracking-[0.2em] text-[#fd551d] uppercase">
-                  Experience
+                  Background
                 </span>
                 <h2 className="mt-2 text-[clamp(1.75rem,3.6vw,2.75rem)] leading-[1.1] font-bold tracking-[-0.03em]">
-                  Where I’ve Worked
+                  Certifications &amp; Education
                 </h2>
               </div>
 
               <div className="lg:col-span-8">
                 <div className={`divide-y border-y ${borderLine}`}>
-                  {EXPERIENCES.map((exp) => {
-                    const isOpen = openExpId === exp.id;
+                  {BACKGROUND_ITEMS.map((item) => {
+                    const isOpen = openBgId === item.id;
                     return (
-                      <div key={exp.id} className="py-5">
+                      <div key={item.id} className="py-5">
                         <button
                           type="button"
-                          onClick={() => setOpenExpId(isOpen ? '' : exp.id)}
+                          onClick={() => setOpenBgId(isOpen ? '' : item.id)}
                           className="flex w-full items-center justify-between gap-4 text-left"
                         >
                           <div>
                             <div className="flex flex-wrap items-baseline gap-3">
                               <span className="font-mono text-xs text-[#fd551d]">
-                                {exp.period}
+                                {item.period}
                               </span>
                               <h3 className="text-[clamp(1.1rem,2vw,1.4rem)] font-semibold tracking-tight">
-                                {exp.role}
+                                {item.role}
                               </h3>
                             </div>
                             <p className={`mt-0.5 text-sm ${mutedText}`}>
-                              {exp.organization}
+                              {item.organization}
                             </p>
                           </div>
 
@@ -270,7 +265,7 @@ export default function App() {
                         {isOpen && (
                           <div className="mt-4 space-y-3">
                             <ul className={`space-y-1.5 text-sm leading-relaxed ${mutedText}`}>
-                              {exp.highlights.map((h) => (
+                              {item.highlights.map((h) => (
                                 <li key={h} className="flex gap-2.5">
                                   <span className="text-[#fd551d]">•</span>
                                   <span>{h}</span>
@@ -278,22 +273,8 @@ export default function App() {
                               ))}
                             </ul>
 
-                            {exp.linkUrl && (
-                              <div>
-                                <a
-                                  href={exp.linkUrl}
-                                  target="_blank"
-                                  rel="noreferrer"
-                                  className="inline-flex items-center gap-1.5 font-mono text-xs text-[#fd551d] underline underline-offset-4"
-                                >
-                                  {exp.linkLabel}
-                                  <ExternalLink className="h-3 w-3" />
-                                </a>
-                              </div>
-                            )}
-
                             <p className={`font-mono text-[11px] uppercase ${subtleText}`}>
-                              {exp.stack.join(' · ')}
+                              {item.stack.join(' · ')}
                             </p>
                           </div>
                         )}
@@ -461,7 +442,7 @@ export default function App() {
                       <div>
                         <div className="h-1.5 w-12 rounded-full bg-[#fd551d]" />
                         <div className="mt-2 text-[10px] font-bold tracking-tight">
-                          MUNEER SHAIK
+                          ABDUL SAMAD SHAIK
                         </div>
                         <div className="mt-0.5 text-[7px] opacity-60">
                           Full Stack Developer
@@ -484,7 +465,7 @@ export default function App() {
 
                     <div className="sm:col-span-8">
                       <h3 className="text-2xl font-bold tracking-tight">
-                        Muneer Shaik — Resume
+                        {PROFILE.name} — Resume
                       </h3>
                       <p className={`mt-1.5 text-sm leading-relaxed ${mutedText}`}>
                         Click the sheet to preview inline or download a copy directly.
@@ -502,7 +483,7 @@ export default function App() {
 
                         <a
                           href={PROFILE.resumePath}
-                          download="Muneer_Shaik_Resume.pdf"
+                          download={PROFILE.resumeDownloadName}
                           className="inline-flex items-center gap-2 rounded-full bg-[#fd551d] px-4 py-2 text-xs font-medium text-white transition-opacity hover:opacity-90"
                         >
                           <Download className="h-3.5 w-3.5" />
@@ -514,15 +495,6 @@ export default function App() {
 
                   <div className={`mt-7 flex flex-wrap items-center gap-5 border-t pt-5 ${borderLine}`}>
                     <a
-                      href={PROFILE.githubUrl}
-                      target="_blank"
-                      rel="noreferrer"
-                      className="inline-flex items-center gap-2 text-xs font-medium transition-colors hover:text-[#fd551d]"
-                    >
-                      <Github className="h-4 w-4" />
-                      GitHub
-                    </a>
-                    <a
                       href={PROFILE.linkedinUrl}
                       target="_blank"
                       rel="noreferrer"
@@ -532,13 +504,11 @@ export default function App() {
                       LinkedIn
                     </a>
                     <a
-                      href={PROFILE.courseraUrl}
-                      target="_blank"
-                      rel="noreferrer"
+                      href={`mailto:${PROFILE.email}`}
                       className="inline-flex items-center gap-2 text-xs font-medium transition-colors hover:text-[#fd551d]"
                     >
-                      <Award className="h-4 w-4" />
-                      Coursera
+                      <GmailLogo />
+                      {PROFILE.email}
                     </a>
                   </div>
                 </div>

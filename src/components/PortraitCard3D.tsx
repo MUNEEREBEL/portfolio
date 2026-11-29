@@ -8,9 +8,9 @@ interface PortraitCard3DProps {
   label?: string;
 }
 
-export function PortraitCard3D({ label = 'Muneer Shaik' }: PortraitCard3DProps) {
+export function PortraitCard3D({ label = 'Abdul Samad' }: PortraitCard3DProps) {
   const [tilt, setTilt] = useState({ rx: 0, ry: 0, active: false });
-  const [tappedBw, setTappedBw] = useState(false);
+  const [tappedColor, setTappedColor] = useState(false);
 
   const updateTiltFromPoint = (
     clientX: number,
@@ -50,12 +50,12 @@ export function PortraitCard3D({ label = 'Muneer Shaik' }: PortraitCard3DProps) 
     setTilt({ rx: 0, ry: 0, active: false });
   };
 
-  const showBw = tilt.active || tappedBw;
+  const showColor = tilt.active || tappedColor;
 
   return (
     <div className="uiverse-cards inline-block">
       <figure
-        onClick={() => setTappedBw((prev) => !prev)}
+        onClick={() => setTappedColor((prev) => !prev)}
         onMouseMove={handleMouseMove}
         onMouseLeave={handleMouseLeave}
         onTouchMove={handleTouchMove}
@@ -63,26 +63,17 @@ export function PortraitCard3D({ label = 'Muneer Shaik' }: PortraitCard3DProps) 
         style={{
           transform: tilt.active
             ? `translateZ(14px) rotateX(${tilt.rx}deg) rotateY(${tilt.ry}deg) scale(1.03)`
-            : tappedBw
+            : tappedColor
               ? 'translateZ(8px) rotateX(4deg) rotateY(-4deg) scale(1.01)'
               : 'translateZ(0px) rotateX(0deg) rotateY(0deg) scale(1)',
         }}
         className="uiverse-card group m-0 cursor-pointer select-none"
       >
         <img
-          src="./images/muneer_passport-blackandwhite.jpeg"
-          alt="Muneer Shaik"
-          className={`h-full w-full object-cover object-top transition-opacity duration-500 ${
-            showBw ? 'opacity-0' : 'opacity-100'
-          }`}
-          loading="eager"
-          decoding="async"
-        />
-        <img
-          src="./images/muneer_passport.jpeg"
-          alt="Muneer Shaik Color"
-          className={`absolute inset-0 h-full w-full object-cover object-top transition-opacity duration-500 ${
-            showBw ? 'opacity-100' : 'opacity-0'
+          src="./images/samad.jpeg"
+          alt="Abdul Samad Shaik"
+          className={`h-full w-full object-cover object-top transition-all duration-500 ${
+            showColor ? 'grayscale-0' : 'grayscale'
           }`}
           loading="eager"
           decoding="async"

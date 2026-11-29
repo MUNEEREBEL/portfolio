@@ -22,7 +22,7 @@ export function ResumeModal({ open, onClose }: ResumeModalProps) {
           <div className="flex items-center gap-2.5">
             <FileText className="h-4 w-4 text-[#fd551d]" />
             <span className="text-xs font-medium text-zinc-200">
-              Muneer Shaik — Resume
+              {PROFILE.name} — Resume
             </span>
           </div>
 
@@ -38,7 +38,7 @@ export function ResumeModal({ open, onClose }: ResumeModalProps) {
             </a>
             <a
               href={PROFILE.resumePath}
-              download="Muneer_Shaik_Resume.pdf"
+              download={PROFILE.resumeDownloadName}
               className="inline-flex items-center gap-1.5 rounded-full bg-[#fd551d] px-4 py-1.5 text-xs font-medium text-white hover:opacity-90"
             >
               <Download className="h-3.5 w-3.5" />
@@ -56,7 +56,7 @@ export function ResumeModal({ open, onClose }: ResumeModalProps) {
 
         <iframe
           src={PROFILE.resumePath}
-          title="Muneer Shaik Resume"
+          title={`${PROFILE.name} Resume`}
           className="h-full w-full flex-1 bg-zinc-900"
         />
       </div>

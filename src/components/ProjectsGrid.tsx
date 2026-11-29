@@ -1,34 +1,11 @@
 import { useEffect, useRef, useState } from 'react';
-import { ExternalLink, Github } from 'lucide-react';
+import { ExternalLink, Layers } from 'lucide-react';
 import type { ProjectItem } from '../data/portfolio';
 import { RevealOnScroll } from './RevealOnScroll';
 
 interface ProjectsGridProps {
   projects: ProjectItem[];
   isDark: boolean;
-}
-
-function PlayStoreLogo() {
-  return (
-    <svg viewBox="0 0 24 24" className="h-4 w-4 shrink-0" aria-hidden="true">
-      <path
-        fill="#4285F4"
-        d="M3.61 1.814L13.793 12 3.61 22.186a1.75 1.75 0 0 1-.46-1.19V3.004c0-.463.175-.884.46-1.19z"
-      />
-      <path
-        fill="#34A853"
-        d="M17.228 8.565L13.793 12l3.435 3.435 3.88-2.203c.7-.398.7-1.466 0-1.864l-3.88-2.803z"
-      />
-      <path
-        fill="#FBBC05"
-        d="M17.228 15.435L13.793 12 3.61 22.186c.426.373 1.045.45 1.635.115l11.983-6.866z"
-      />
-      <path
-        fill="#EA4335"
-        d="M3.61 1.814L13.793 12l3.435-3.435L5.245 1.7c-.59-.336-1.209-.258-1.635.114z"
-      />
-    </svg>
-  );
 }
 
 export function ProjectsGrid({ projects, isDark }: ProjectsGridProps) {
@@ -93,7 +70,7 @@ export function ProjectsGrid({ projects, isDark }: ProjectsGridProps) {
               }`}
             >
               {/* Project Details (Left) */}
-              <div className="order-2 flex flex-col justify-between p-5 sm:p-8 lg:order-1 lg:col-span-6">
+              <div className="order-2 flex flex-col justify-between p-5 sm:p-8 lg:order-1 lg:col-span-7">
                 <div>
                   <div className="flex flex-col items-start justify-between gap-3 sm:flex-row sm:items-start">
                     <div>
@@ -105,24 +82,17 @@ export function ProjectsGrid({ projects, isDark }: ProjectsGridProps) {
                       </p>
                     </div>
 
-                    <a
-                      href={project.primaryUrl}
-                      target="_blank"
-                      rel="noreferrer"
-                      className={`inline-flex shrink-0 items-center gap-2 rounded-full border px-4 py-2 text-xs font-medium transition-all hover:border-[#fd551d] hover:text-[#fd551d] ${
-                        isDark
-                          ? 'border-white/15 bg-white/[0.06] text-zinc-100'
-                          : 'border-stone-300 bg-stone-50 text-stone-900'
-                      }`}
-                    >
-                      {project.linkType === 'playstore' ? (
-                        <PlayStoreLogo />
-                      ) : (
-                        <Github className="h-4 w-4" />
-                      )}
-                      <span>{project.primaryLabel}</span>
-                      <ExternalLink className="h-3 w-3 opacity-60" />
-                    </a>
+                    {project.primaryUrl && (
+                      <a
+                        href={project.primaryUrl}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="inline-flex shrink-0 items-center gap-2 rounded-full bg-[#fd551d] px-4 py-2 text-xs font-medium text-white transition-opacity hover:opacity-90"
+                      >
+                        <span>{project.primaryLabel ?? 'Live Link'}</span>
+                        <ExternalLink className="h-3.5 w-3.5" />
+                      </a>
+                    )}
                   </div>
 
                   <p className={`mt-4 text-sm leading-relaxed ${mutedText}`}>
@@ -157,26 +127,68 @@ export function ProjectsGrid({ projects, isDark }: ProjectsGridProps) {
                 </div>
               </div>
 
-              {/* Image Showcase Frame (Right) */}
+              {/* Right Showcase Stage */}
               <div
-                className={`order-1 flex items-center justify-center p-4 pb-0 sm:p-7 lg:order-2 lg:col-span-6 lg:pb-7 ${
+                className={`order-1 flex items-center justify-center p-5 pb-0 sm:p-8 lg:order-2 lg:col-span-5 lg:pb-8 ${
                   isDark ? 'lg:border-l lg:border-white/[0.06]' : ''
                 }`}
               >
-                <div
-                  className={`inline-block overflow-hidden rounded-2xl border shadow-2xl ${
-                    isDark
-                      ? 'border-white/15 bg-[#0d0d10]'
-                      : 'border-stone-200 bg-stone-100'
-                  }`}
-                >
-                  <img
-                    src={project.image}
-                    alt={project.title}
-                    className="block h-auto max-h-[340px] w-auto max-w-full transition-transform duration-500 hover:scale-[1.03]"
-                    loading="lazy"
-                  />
-                </div>
+                {project.image ? (
+                  <div
+                    className={`inline-block overflow-hidden rounded-2xl border shadow-2xl ${
+                      isDark
+                        ? 'border-white/15 bg-[#0d0d10]'
+                        : 'border-stone-200 bg-stone-100'
+                    }`}
+                  >
+                    <img
+                      src={project.image}
+                      alt={project.title}
+                      className="block h-auto max-h-[340px] w-auto max-w-full transition-transform duration-500 hover:scale-[1.03]"
+                      loading="lazy"
+                    />
+                  </div>
+                ) : (
+                  <div
+                    className={`flex w-full flex-col justify-between rounded-2xl border p-6 ${
+                      isDark
+                        ? 'border-white/12 bg-white/[0.03]'
+                        : 'border-stone-200 bg-stone-50'
+                    }`}
+                  >
+                    <div className="flex items-center justify-between">
+                      <Layers className="h-5 w-5 text-[#fd551d]" />
+                      <span className="font-mono text-[10px] tracking-widest uppercase opacity-60">
+                        MERN Stack
+                      </span>
+                    </div>
+
+                    <div className="my-6">
+                      <div className="text-lg font-bold tracking-tight">
+                        {project.title}
+                      </div>
+                      <div className={`mt-1 text-xs ${mutedText}`}>
+                        {project.stack.slice(0, 4).join(' · ')}
+                      </div>
+                    </div>
+
+                    {project.primaryUrl ? (
+                      <a
+                        href={project.primaryUrl}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="inline-flex items-center gap-2 font-mono text-xs text-[#fd551d] underline underline-offset-4"
+                      >
+                        {project.primaryUrl.replace('https://', '')}
+                        <ExternalLink className="h-3 w-3" />
+                      </a>
+                    ) : (
+                      <span className={`font-mono text-xs ${mutedText}`}>
+                        Full-Stack Web Application
+                      </span>
+                    )}
+                  </div>
+                )}
               </div>
             </article>
           </RevealOnScroll>
