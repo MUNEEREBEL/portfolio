@@ -27,119 +27,117 @@ export interface InterviewQA {
 }
 
 export const PROFILE = {
-  name: 'Khadar Khan Pathan',
-  role: 'Embedded Hardware & IoT Engineer',
+  name: 'Abdul Samad Shaik',
+  role: 'Software Developer · Full Stack MERN Development',
   shortHeadline:
-    'An Embedded Hardware Engineer passionate about building smart IoT systems.',
+    'A Full Stack Developer passionate about building real-time web applications.',
   shortSubline:
-    'I design PCBs, program microcontrollers, and build reliable hardware products.',
-  phone: '+91 9492962005',
-  whatsappUrl: 'https://wa.me/919492962005',
-  email: 'khadarkhanpathan03@gmail.com',
-  resumePath: './khadar.pdf',
-  resumeDownloadName: 'Khadar_Khan_Pathan_Resume.pdf',
-  linkedinUrl: 'https://www.linkedin.com/in/khadar-khan-a51156306',
+    'I think in solutions, build with the MERN stack, and ship products people use.',
+  phone: '+91 9398736463',
+  whatsappUrl: 'https://wa.me/919398736463',
+  email: 'shaikabdulsamad832@gmail.com',
+  resumePath: './samad.pdf',
+  resumeDownloadName: 'Abdul_Samad_Shaik_Resume.pdf',
+  linkedinUrl: 'https://www.linkedin.com/in/shaik-abdul-samad-b07554427',
 };
 
 export const ABOUT_PARAGRAPHS = [
-  "I'm Khadar Khan Pathan, an Electronics and Communication Engineering student with hands-on experience in microcontroller-based product development, PCB design, and IoT systems.",
-  'I enjoy bridging hardware and software—working with C, Python, MATLAB, and communication protocols like I2C, UART, TCP/IP, UDP, and MQTT to build reliable electronic solutions.',
-  'From developing vision-based Smart Parking systems to winning the Hardware Hustle Hackathon with Wish Tag—a gesture-to-text IoT communication badge using Arduino UNO and MPU6050—I love turning practical ideas into working prototypes.',
-  'Through participating in Smart India Hackathon and presenting at technical expos, I have developed strong problem-solving, analytical thinking, and collaborative execution under tight deadlines.',
+  "I'm Abdul Samad Shaik, an Electronics and Communication Engineering student and Full Stack Web Developer with hands-on experience building end-to-end MERN stack applications, REST APIs, and embedded systems.",
+  'I enjoy taking complex real-world workflows—from cab booking and OTP-verified real-time ride tracking to full-featured e-commerce platforms with admin inventory dashboards—and turning them into clean, responsive web applications.',
+  'Across my projects and certifications in Full Stack Development (Smart Bridge), Data Analytics (Deloitte), and IoT (NPTEL), I focus on writing reliable code, designing intuitive user interfaces, and learning fast through hands-on building.',
+  'Outside of code, I actively play Cricket and Volleyball, which has shaped how I collaborate, communicate, and take ownership in team environments.',
 ];
 
 export const ABOUT_CLOSING =
-  'Building reliable electronic solutions from PCB layout to embedded firmware.';
+  'Strong problem-solving, clean full-stack execution, and a fast-learning mindset.';
 
 export const CORE_STACK = [
-  'C',
+  'React.js',
+  'Node.js',
+  'Express.js',
+  'MongoDB',
   'Python',
-  'Arduino UNO',
-  'Microcontrollers',
-  'IoT',
-  'PCB Design',
-  'EasyEDA',
-  'MATLAB',
-  'I2C',
-  'UART',
-  'TCP/IP',
-  'UDP',
-  'MQTT',
+  'C',
+  'HTML',
+  'JWT Authentication',
+  'OTP Verification',
+  'REST APIs',
+  'Embedded Systems',
+  'Git',
   'VS Code',
-  'Google Colab',
-  'Prompt Engineering',
+  'MATLAB',
 ];
 
 export const PROJECTS: ProjectItem[] = [
   {
-    id: 'smart-parking',
-    title: 'Smart Parking System',
-    subtitle: 'Vision-Based Vacant Slot Detection & Guidance',
-    stack: ['Python', 'Computer Vision', 'Overhead Cameras', 'Embedded Display'],
+    id: 'aura-drive',
+    title: 'Aura Drive',
+    subtitle: 'Full Stack MERN Cab Booking Platform',
+    stack: ['React.js', 'Node.js', 'Express.js', 'MongoDB', 'OTP Verification', 'Interactive Maps'],
     summary:
-      'A vision-based smart parking system using overhead cameras to detect vacant parking slots in real time and guide drivers through an entrance display.',
+      'A full-stack cab booking platform built with React.js, Node.js, Express.js, and MongoDB supporting complete rider and driver workflows.',
     highlights: [
-      'Detects occupied and vacant parking slots from overhead camera feeds to reduce search time.',
-      'Guides incoming drivers directly to available spots via a clear entrance display.',
-      'Exhibited at college technical Project Expos as a functional prototype.',
+      'Implemented booking management, OTP-based ride verification, real-time ride tracking, interactive maps, driver management, and online payment flows.',
+      'Designed a responsive user interface supporting vehicle selection, pickup and drop locations, and live booking operations.',
     ],
+    primaryUrl: 'https://aura-drive-woad.vercel.app',
+    primaryLabel: 'Live App',
   },
   {
-    id: 'wish-tag',
-    title: 'Wish Tag',
-    subtitle: 'IoT-Based Motion Communication Badge',
-    stack: ['Arduino UNO', 'MPU6050', 'OLED Display', 'Haptic Feedback', 'MQTT', 'C'],
+    id: 'shopsphere',
+    title: 'ShopSphere',
+    subtitle: 'Full Stack E-Commerce Website',
+    stack: ['React.js', 'Node.js', 'Express.js', 'MongoDB', 'JWT Authentication', 'REST APIs'],
     summary:
-      'A motion-based IoT communication badge built with Arduino UNO and an MPU6050 sensor to convert hand gestures into readable text.',
+      'A MERN-based e-commerce application with user authentication, product browsing, shopping cart, wishlist, and order management.',
     highlights: [
-      'Captures motion gestures via MPU6050 and translates them into text messages in real time.',
-      'Integrates an OLED display and haptic feedback for immediate user confirmation, along with MQTT-based messaging.',
-      'Won the Hardware Hustle Hackathon for innovative embedded hardware execution.',
+      'Built an admin dashboard for product and inventory management using React.js, Node.js, Express.js, and MongoDB.',
+      'Integrated JWT authentication for secure user and administrator access across all routes.',
     ],
   },
 ];
 
 export const BACKGROUND_ITEMS: BackgroundItem[] = [
   {
-    id: 'hardware-hustle',
-    role: 'Winner — Hardware Hustle Hackathon',
-    organization: 'Hackathon Achievement',
-    period: 'Award',
+    id: 'smart-bridge',
+    role: 'Full Stack Web Development (MERN)',
+    organization: 'Smart Bridge Certification',
+    period: 'Certification',
     highlights: [
-      'Recognized for developing Wish Tag, a motion-based communication badge using Arduino UNO and MPU6050.',
+      'Developed end-to-end web applications using MongoDB, Express.js, React.js, and Node.js.',
+      'Built REST APIs, authentication flows, and responsive frontend interfaces.',
     ],
-    stack: ['Arduino UNO', 'MPU6050', 'OLED', 'MQTT'],
+    stack: ['MongoDB', 'Express.js', 'React.js', 'Node.js'],
   },
   {
-    id: 'ppt-winner',
-    role: 'Winner — Technical PPT Presentation',
-    organization: 'Inter-Department Technical Competition',
-    period: '1st Prize',
+    id: 'deloitte',
+    role: 'Data Analytics Virtual Job Simulation',
+    organization: 'Deloitte',
+    period: 'Certification',
     highlights: [
-      'Secured first prize for an AI-based Smart Assistant concept focused on communication coaching and intelligent scheduling.',
+      'Completed practical tasks in data analysis, data visualization, and business reporting.',
     ],
-    stack: ['AI Concepts', 'Prompt Engineering', 'Presentation'],
+    stack: ['Data Analytics', 'Visualization', 'Reporting'],
   },
   {
-    id: 'sih-expo',
-    role: 'Smart India Hackathon & Project Expo',
-    organization: 'Extracurriculars & Prototyping',
-    period: 'Participant',
+    id: 'nptel-iot',
+    role: 'Introduction to Internet of Things',
+    organization: 'NPTEL',
+    period: 'Certification',
     highlights: [
-      'Built prototypes for government problem statements under tight deadlines at Smart India Hackathon.',
-      'Presented Smart Parking prototypes at college technical exhibitions.',
+      'Studied sensors, actuators, IoT architecture, networking, cloud and fog computing, and smart systems.',
     ],
-    stack: ['Rapid Prototyping', 'Embedded Systems', 'Teamwork'],
+    stack: ['IoT', 'Embedded Systems', 'Networking'],
   },
   {
-    id: 'kkr-ksr',
+    id: 'vignans-lara',
     role: 'B.Tech in Electronics and Communication Engineering',
-    organization: 'KKR & KSR Institute of Technology and Sciences, Vinjanampadu',
+    organization: "Vignan's Lara Institute of Technology and Science, Guntur",
     period: '2023 – 2027',
     highlights: [
-      'CGPA: 8.3/10 · Focused on embedded hardware, PCB design, and communication protocols.',
+      'Combining core embedded systems, digital circuits, and communication protocols with modern full-stack software engineering.',
     ],
-    stack: ['C', 'MATLAB', 'EasyEDA', 'IoT'],
+    stack: ['Python', 'C', 'Embedded Systems', 'MATLAB'],
   },
 ];
 
@@ -149,8 +147,8 @@ export const INTERVIEW_QAS: InterviewQA[] = [
     number: '01',
     question: 'Why should we hire you?',
     answer: [
-      'I bring hands-on experience in microcontroller-based product development, PCB design with EasyEDA, and communication protocols like I2C, UART, and MQTT.',
-      'Whether it is winning the Hardware Hustle Hackathon or building Smart India Hackathon prototypes under tight deadlines, I take ownership and deliver working hardware-software solutions.',
+      'I bring hands-on full-stack MERN experience, strong problem-solving skills, and the ability to learn new technologies quickly.',
+      'I have built complete applications involving real-time ride tracking, OTP verification, JWT authentication, and admin dashboards—and I take full ownership of turning requirements into working products.',
     ],
   },
   {
@@ -158,9 +156,9 @@ export const INTERVIEW_QAS: InterviewQA[] = [
     number: '02',
     question: 'What are your greatest strengths?',
     answer: [
-      'Embedded Prototyping: Turning sensor and microcontroller ideas into working physical devices.',
-      'Analytical Problem-Solving: Debugging both hardware circuits and C/Python firmware systematically.',
-      'Communication & Teamwork: Proven through hackathon wins and inter-department technical presentations.',
+      'Full-Stack Execution: Building both responsive React interfaces and Node.js / Express.js / MongoDB backends.',
+      'Team Collaboration & Leadership: Developed through active participation in team sports like Cricket and Volleyball alongside collaborative engineering projects.',
+      'Adaptability: Comfortable bridging hardware/ECE fundamentals with modern web software.',
     ],
   },
   {
@@ -168,7 +166,7 @@ export const INTERVIEW_QAS: InterviewQA[] = [
     number: '03',
     question: 'What kind of projects do you enjoy building?',
     answer: [
-      'Embedded hardware and IoT products where sensors, microcontrollers, wireless protocols, and user-facing displays work together to solve everyday problems—like Wish Tag and Smart Parking.',
+      'Real-time applications and full-stack platforms where maps, authentication, live tracking, and clean user experiences come together—like Aura Drive and ShopSphere.',
     ],
   },
   {
@@ -176,7 +174,7 @@ export const INTERVIEW_QAS: InterviewQA[] = [
     number: '04',
     question: 'What are your career goals?',
     answer: [
-      'To start my career as an Embedded Hardware Engineer contributing to reliable electronic products, deepening my PCB and firmware expertise, and building impactful IoT systems.',
+      'To grow as a strong Software / Full Stack Engineer contributing to production-scale systems, deepening my system design skills, and building reliable products that make everyday tasks simpler.',
     ],
   },
 ];
