@@ -76,6 +76,7 @@ export function PortraitCard3D({ label = 'Muneer Shaik' }: PortraitCard3DProps) 
             showBw ? 'opacity-0' : 'opacity-100'
           }`}
           loading="eager"
+          fetchPriority="high"
           decoding="async"
         />
         <img

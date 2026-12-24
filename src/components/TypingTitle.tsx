@@ -5,25 +5,19 @@ interface TypingTitleProps {
 }
 
 export function TypingTitle({ text }: TypingTitleProps) {
-  const [displayed, setDisplayed] = useState('');
+  const [displayed, setDisplayed] = useState(text.slice(0, 12));
 
   useEffect(() => {
-    let idx = 0;
-    let interval: ReturnType<typeof setInterval> | undefined;
-    const delay = setTimeout(() => {
-      interval = setInterval(() => {
-        idx += 1;
-        setDisplayed(text.slice(0, idx));
-        if (idx >= text.length && interval) {
-          clearInterval(interval);
-        }
-      }, 45);
-    }, 600);
+    let idx = 12;
+    const interval = setInterval(() => {
+      idx += 2;
+      setDisplayed(text.slice(0, idx));
+      if (idx >= text.length) {
+        clearInterval(interval);
+      }
+    }, 18);
 
-    return () => {
-      clearTimeout(delay);
-      if (interval) clearInterval(interval);
-    };
+    return () => clearInterval(interval);
   }, [text]);
 
   const lastSpace = displayed.lastIndexOf(' ');
