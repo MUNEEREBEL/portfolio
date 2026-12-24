@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Analytics } from '@vercel/analytics/react';
+import { SpeedInsights } from '@vercel/speed-insights/react';
 import {
   Award,
   Check,
@@ -555,6 +556,7 @@ export default function App() {
 
       <ResumeModal open={resumeOpen} onClose={() => setResumeOpen(false)} />
       <Analytics />
+      <SpeedInsights />
     </div>
   );
 }
